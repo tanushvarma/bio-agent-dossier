@@ -196,7 +196,7 @@ def test_builder_verifies_every_record(world):
     SEARCH["GEFITINIB"] = [{"id": "CHEMBL939", "name": "GEFITINIB", "entity": "drug", "score": 5.0, "object": {}}]
     try:
         ot = OpenTargetsClient(make_http("opentargets", world))
-        ncbi = NcbiClient(make_http("ncbi", world), "lab@asu.edu")
+        ncbi = NcbiClient(make_http("ncbi", world), "lab@example.org")
         cases, meta = build(ot, ncbi,
                             seeds=[("oncology", "EGFR", "OSIMERTINIB"), ("oncology", "EGFR", "DONEPEZIL")],
                             quotas={"oncology": 2}, fakes=["EGFR", "FAKEG1", "bad symbol!"],

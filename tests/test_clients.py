@@ -62,14 +62,14 @@ def test_transport_errors_are_retried():
 
 def test_disk_cache_makes_repeat_queries_free_and_ignores_identity(world, tmp_path):
     cache = DiskCache(tmp_path / "c.sqlite")
-    a = NcbiClient(make_http("ncbi", world, cache=cache), "a@asu.edu", api_key="KEY1")
+    a = NcbiClient(make_http("ncbi", world, cache=cache), "a@example.org", api_key="KEY1")
     first = a.search_gene("EGFR")
     n = len(world.calls)
-    b = NcbiClient(make_http("ncbi", world, cache=cache), "b@asu.edu", api_key="KEY2")
+    b = NcbiClient(make_http("ncbi", world, cache=cache), "b@example.org", api_key="KEY2")
     assert b.search_gene("EGFR") == first
     assert len(world.calls) == n and b.http.n_cache_hits == 2     # esearch + esummary from disk
     stored = cache._db.execute("SELECT value FROM cache").fetchall()
-    assert not any("KEY1" in v[0] or "a@asu.edu" in v[0] for v in stored)
+    assert not any("KEY1" in v[0] or "a@example.org" in v[0] for v in stored)
 
 
 def test_cache_disabled_always_hits_network(world, tmp_path):
@@ -103,14 +103,14 @@ def test_ncbi_requires_real_email(world):
 
 
 def test_ncbi_gene_and_pubmed_parsing(world):
-    c = NcbiClient(make_http("ncbi", world), "lab@asu.edu")
+    c = NcbiClient(make_http("ncbi", world), "lab@example.org")
     [g] = c.search_gene("EGFR")
     assert (g.entrez_id, g.symbol, g.aliases, g.taxid) == ("1956", "EGFR", ["ERBB", "ERBB1", "HER1"], 9606)
     assert c.search_gene("NOTAGENE") == []
     pubs = c.search_pubmed("EGFR inhibitor")
     assert [(p.pmid, p.year) for p in pubs] == [("111", 2020), ("222", None)]
     sent = world.calls[0].url.params
-    assert sent["email"] == "lab@asu.edu" and sent["tool"] == "bioagent" and sent["retmode"] == "json"
+    assert sent["email"] == "lab@example.org" and sent["tool"] == "bioagent" and sent["retmode"] == "json"
 
 
 def test_opentargets_search_and_target(world):

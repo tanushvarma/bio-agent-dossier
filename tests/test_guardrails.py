@@ -53,7 +53,7 @@ def test_resolver_works_without_ncbi(world):
 def test_resolver_outage_abstains(world):
     world.fail["opentargets"] = [503] * 10
     tb = Toolbox(OpenTargetsClient(make_http("opentargets", world, max_attempts=2)),
-                 NcbiClient(make_http("ncbi", world), "lab@asu.edu"), EuropePmcClient(make_http("europepmc", world)))
+                 NcbiClient(make_http("ncbi", world), "lab@example.org"), EuropePmcClient(make_http("europepmc", world)))
     out = preflight("EGFR", tb, ToolTrace())
     assert isinstance(out, Abstention) and out.reason == "lookup_failed"
 

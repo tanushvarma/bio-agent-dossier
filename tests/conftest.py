@@ -111,7 +111,7 @@ def make_http(ns: str, world: World, cache: DiskCache | None = None, **kw: Any) 
 @pytest.fixture
 def toolbox(world: World) -> Toolbox:
     return Toolbox(OpenTargetsClient(make_http("opentargets", world)),
-                   NcbiClient(make_http("ncbi", world), "lab@asu.edu"),
+                   NcbiClient(make_http("ncbi", world), "lab@example.org"),
                    EuropePmcClient(make_http("europepmc", world)))
 
 
